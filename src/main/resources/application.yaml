@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: employee-service
+  config:
+    import: "configserver:http://localhost:7200"
+
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/employeeDB
+
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:7201/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    preferIpAddress: true

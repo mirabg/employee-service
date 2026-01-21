@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: employee-service
+  config:
+    import: optional:configserver:http://localhost:7200
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:0/test
+      auto-index-creation: true
+
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
